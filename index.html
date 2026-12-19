@@ -7,126 +7,199 @@
 <meta name="description" content="Edit video talking head gratis di browser HP: upload, pilih style, motion text, b-roll otomatis mengikuti narasi, download vertikal tanpa watermark.">
 <style>
   :root{
-    --bg:#0b0b10; --panel:#15151e; --panel2:#1d1d2a; --line:#2b2b3d;
-    --text:#f5f3ea; --muted:#a7a5b5; --gold:#f2c94c; --gold2:#ffd97a;
-    --accent:#7c5cff; --ok:#37d67a; --danger:#ff5c5c; --radius:18px;
+    --bg:#050505; --panel:#101013; --panel2:#17171c; --line:rgba(255,255,255,.09);
+    --text:#faf7ef; --muted:#a8a29a; --gold:#e8c15a; --gold2:#f6dd9a; --gold-deep:#b8860b;
+    --ok:#3ddc84; --danger:#ff6b6b; --radius:22px;
+    --shadow:0 18px 44px rgba(0,0,0,.55);
+    --gold-grad:linear-gradient(135deg,#f6dd9a 0%,#e8c15a 45%,#c9932b 100%);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
-    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-  body{padding-bottom:118px}
-  header{position:sticky;top:0;z-index:20;background:rgba(11,11,16,.92);
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 16px 10px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;letter-spacing:.2px}
-  .brand .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
-    background:linear-gradient(135deg,var(--gold),#ff9d2e);color:#1a1200;font-size:18px}
-  .brand small{display:block;font-size:11px;color:var(--muted);font-weight:600}
-  .free{margin-left:auto;background:rgba(55,214,122,.14);color:var(--ok);
-    border:1px solid rgba(55,214,122,.4);padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800}
-  .progress{margin-top:12px}
-  .steps-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:700}
-  .steps-label b{color:var(--gold)}
-  .bar{height:7px;background:var(--panel2);border-radius:99px;margin-top:6px;overflow:hidden}
-  .bar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--gold),#ff9d2e);
-    border-radius:99px;transition:width .35s ease}
-  main{max-width:560px;margin:0 auto;padding:18px 16px 8px}
-  section.step{display:none;animation:fade .3s ease}
-  section.step.active{display:block}
-  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  h1{font-size:26px;line-height:1.15;margin:4px 0 8px}
-  h1 .hl{color:var(--gold)}
-  p.sub{color:var(--muted);line-height:1.55;margin:0 0 16px;font-size:15px}
-  .upload{border:2px dashed #4a4430;background:linear-gradient(180deg,#1a1810,#14141d);
-    border-radius:22px;padding:26px 18px;text-align:center;cursor:pointer}
-  .upload:active{transform:scale(.99)}
-  .upload .icon{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;
-    background:linear-gradient(135deg,var(--gold),#ff9d2e);color:#1a1200;
-    display:grid;place-items:center;font-size:32px;font-weight:900}
-  .upload h2{margin:0 0 6px;font-size:20px}
-  .upload p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
-  .upload .file-name{margin-top:12px;color:var(--ok);font-weight:800;font-size:14px;word-break:break-all}
+  html,body{margin:0;padding:0;color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(120% 60% at 50% -10%,rgba(232,193,90,.16),transparent 60%),
+      radial-gradient(90% 50% at 110% 30%,rgba(232,193,90,.06),transparent 55%),
+      var(--bg);
+    background-attachment:fixed}
+  body{padding-bottom:132px;-webkit-font-smoothing:antialiased}
+  header{position:sticky;top:0;z-index:20;padding:16px 18px 12px;
+    background:linear-gradient(180deg,rgba(5,5,5,.96),rgba(5,5,5,.82));
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(232,193,90,.14)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;
+    background:var(--gold-grad);color:#1c1402;font-size:17px;font-weight:900;
+    box-shadow:0 8px 22px rgba(232,193,90,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+  .brand .name{font-weight:850;font-size:18px;letter-spacing:-.02em;line-height:1.1}
+  .brand .name em{font-style:normal;background:var(--gold-grad);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px;letter-spacing:.02em}
+  .free{margin-left:auto;flex:none;background:rgba(232,193,90,.12);color:var(--gold2);
+    border:1px solid rgba(232,193,90,.45);padding:6px 12px;border-radius:999px;
+    font-size:11px;font-weight:850;letter-spacing:.14em}
+  .progress{margin-top:16px}
+  .pills{display:flex;gap:6px}
+  .pill{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+    padding:8px 2px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(255,255,255,.03);color:var(--muted);
+    font-size:11px;font-weight:750;letter-spacing:.01em;transition:all .35s ease;white-space:nowrap}
+  .pill b{width:19px;height:19px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,255,255,.08);color:var(--muted);font-size:11px;font-weight:850;transition:all .35s ease}
+  .pill.on{border-color:rgba(232,193,90,.65);color:#1c1402;background:var(--gold-grad);
+    box-shadow:0 6px 18px rgba(232,193,90,.30)}
+  .pill.on b{background:rgba(28,20,2,.85);color:var(--gold2)}
+  .pill.done{color:var(--gold2);border-color:rgba(232,193,90,.35)}
+  .pill.done b{background:rgba(232,193,90,.2);color:var(--gold2)}
+  .steps-label{display:flex;justify-content:space-between;align-items:baseline;margin-top:11px;
+    font-size:12px;color:var(--muted);font-weight:650}
+  .steps-label b{color:var(--text);font-size:13px}
+  .steps-label #stepPct{color:var(--gold);font-weight:850}
+  .bar{height:4px;background:rgba(255,255,255,.08);border-radius:99px;margin-top:7px;overflow:hidden}
+  .bar i{display:block;height:100%;width:20%;background:var(--gold-grad);
+    border-radius:99px;transition:width .45s cubic-bezier(.22,1,.36,1);
+    box-shadow:0 0 12px rgba(232,193,90,.55)}
+  main{max-width:560px;margin:0 auto;padding:26px 18px 8px}
+  section.step{display:none}
+  section.step.active{display:block;animation:rise .45s cubic-bezier(.22,1,.36,1)}
+  @keyframes rise{from{opacity:0;transform:translateY(16px) scale(.995)}to{opacity:1;transform:none}}
+  .kicker{font-size:11px;font-weight:850;letter-spacing:.22em;color:var(--gold);
+    text-transform:uppercase;margin:0 0 10px}
+  h1{font-size:34px;line-height:1.08;margin:0 0 10px;font-weight:850;letter-spacing:-.03em}
+  h1 .hl{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  p.sub{color:var(--muted);line-height:1.6;margin:0 0 22px;font-size:15.5px}
+  .upload{position:relative;overflow:hidden;border:1.5px dashed rgba(232,193,90,.5);
+    background:linear-gradient(165deg,rgba(232,193,90,.13),rgba(255,255,255,.02) 55%),var(--panel);
+    border-radius:28px;padding:38px 22px 32px;text-align:center;cursor:pointer;
+    box-shadow:var(--shadow);transition:transform .18s ease,border-color .18s ease}
+  .upload::before{content:"";position:absolute;inset:-40% -20% auto;height:70%;
+    background:radial-gradient(50% 100% at 50% 0%,rgba(246,221,154,.28),transparent 70%);pointer-events:none}
+  .upload:active{transform:scale(.985)}
+  .upload .icon{width:84px;height:84px;margin:0 auto 18px;border-radius:26px;position:relative;
+    background:var(--gold-grad);color:#1c1402;display:grid;place-items:center;
+    box-shadow:0 16px 36px rgba(232,193,90,.4),inset 0 1px 0 rgba(255,255,255,.6)}
+  .upload .icon svg{width:38px;height:38px}
+  .upload h2{margin:0 0 8px;font-size:22px;font-weight:850;letter-spacing:-.02em}
+  .upload p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+  .upload .file-name{margin-top:16px;color:var(--ok);font-weight:800;font-size:14px;word-break:break-all}
   input[type=file]{display:none}
-  .preview-wrap{margin-top:16px;display:none}
-  .preview-wrap.show{display:block}
-  .phone{margin:0 auto;width:min(300px,86vw);aspect-ratio:9/16;background:#000;
-    border-radius:24px;overflow:hidden;border:1px solid var(--line);position:relative}
+  .preview-wrap{margin-top:22px;display:none}
+  .preview-wrap.show{display:block;animation:rise .45s cubic-bezier(.22,1,.36,1)}
+  .phone{margin:0 auto;width:min(302px,86vw);aspect-ratio:9/16;background:#000;
+    border-radius:34px;overflow:hidden;position:relative;
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 6px #141416,0 0 44px rgba(232,193,90,.12)}
+  .phone::after{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);
+    width:84px;height:22px;border-radius:99px;background:#000;opacity:.85;pointer-events:none}
   .phone video,.phone canvas{width:100%;height:100%;object-fit:cover;display:block;background:#000}
-  .hint{text-align:center;color:var(--muted);font-size:13px;margin-top:10px;line-height:1.5}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .card{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);
-    padding:14px;cursor:pointer;min-height:132px;position:relative}
-  .card.selected{border-color:var(--gold);background:#201b0e}
-  .card.selected::after{content:"✓";position:absolute;top:10px;right:10px;width:24px;height:24px;
-    border-radius:50%;background:var(--gold);color:#1a1200;display:grid;place-items:center;font-weight:900}
-  .card .demo{height:56px;border-radius:12px;margin-bottom:10px;display:grid;place-items:center;
-    font-weight:900;text-align:center;padding:6px;overflow:hidden}
-  .demo.kinetic{background:linear-gradient(135deg,#241a4d,#7c5cff);color:#fff;font-size:19px}
-  .demo.editorial{background:#f5f0e1;color:#141414;font-family:Georgia,serif;font-size:18px}
-  .demo.karaoke{background:#101014;color:#fff;font-size:17px}
+  .hint{text-align:center;color:var(--muted);font-size:13px;margin-top:14px;line-height:1.55}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{background:linear-gradient(170deg,var(--panel2),var(--panel));
+    border:1.5px solid var(--line);border-radius:24px;padding:12px 12px 16px;cursor:pointer;
+    position:relative;box-shadow:0 12px 30px rgba(0,0,0,.4);
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .card:active{transform:scale(.98)}
+  .card.selected{border-color:var(--gold);
+    box-shadow:0 0 0 1px var(--gold),0 16px 38px rgba(232,193,90,.22)}
+  .card.selected::after{content:"✓ Dipilih";position:absolute;top:20px;right:20px;z-index:2;
+    background:var(--gold-grad);color:#1c1402;padding:5px 10px;border-radius:999px;
+    font-size:11px;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+  .card .demo{height:148px;border-radius:16px;margin-bottom:14px;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+    text-align:center;padding:14px 10px;font-weight:900}
+  .card .demo::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(80% 55% at 50% 18%,rgba(255,255,255,.22),transparent 65%)}
+  .card .demo .cap{position:relative;background:rgba(0,0,0,.62);border-radius:10px;
+    padding:7px 10px;line-height:1.25;backdrop-filter:blur(4px)}
+  .demo.kinetic{background:linear-gradient(160deg,#3b2a8f,#7c5cff 60%,#1c1440);color:#fff;font-size:21px;letter-spacing:-.01em}
+  .demo.kinetic .cap b{color:var(--gold2)}
+  .demo.editorial{background:linear-gradient(165deg,#f7f1de,#e6dcc0);color:#171410;
+    font-family:Georgia,"Times New Roman",serif;font-size:19px}
+  .demo.editorial .cap{background:rgba(255,255,255,.75)}
+  .demo.karaoke{background:linear-gradient(165deg,#26262e,#0c0c10);color:#fff;font-size:18px}
   .demo.karaoke b{color:var(--gold)}
-  .demo.minimal{background:#1c1c26;color:#e8e8f0;font-size:15px;font-weight:700}
-  .demo.pop{background:#1c1c26;color:#fff;font-size:21px}
-  .demo.pop b{color:var(--gold);font-size:26px}
-  .demo.walk{background:#1c1c26;color:#fff;font-size:16px}
+  .demo.minimal{background:linear-gradient(165deg,#23232b,#101014);color:#ececf2;font-size:15px;font-weight:700}
+  .demo.minimal .cap{background:rgba(255,255,255,.1)}
+  .demo.pop{background:linear-gradient(165deg,#2b2110,#12100a);color:#fff;font-size:20px}
+  .demo.pop b{color:var(--gold);font-size:27px}
+  .demo.walk{background:linear-gradient(165deg,#1e1e26,#0d0d11);color:#fff;font-size:17px}
   .demo.walk b{color:var(--gold)}
-  .demo.line{background:#1c1c26;color:#fff;font-size:14px;line-height:1.35}
-  .card h3{margin:0 0 4px;font-size:16px}
-  .card p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
-  .switches{margin-top:16px;display:grid;gap:10px}
-  .switch-row{display:flex;align-items:center;gap:12px;background:var(--panel);
-    border:1px solid var(--line);border-radius:16px;padding:14px}
+  .demo.line{background:linear-gradient(165deg,#20202a,#0e0e13);color:#fff;font-size:14.5px;line-height:1.4}
+  .card h3{margin:0 4px 5px;font-size:17px;font-weight:820;letter-spacing:-.01em}
+  .card p{margin:0 4px;color:var(--muted);font-size:13px;line-height:1.5}
+  .switches{margin-top:20px;display:grid;gap:12px}
+  .switch-row{display:flex;align-items:center;gap:14px;
+    background:linear-gradient(170deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:20px;padding:17px;
+    box-shadow:0 10px 26px rgba(0,0,0,.35)}
   .switch-row .txt{flex:1}
-  .switch-row h3{margin:0 0 2px;font-size:15px}
-  .switch-row p{margin:0;color:var(--muted);font-size:13px;line-height:1.4}
-  .switch{width:54px;height:31px;border-radius:99px;background:#34344a;border:none;cursor:pointer;
-    position:relative;flex:none;transition:background .2s}
+  .switch-row h3{margin:0 0 3px;font-size:15.5px;font-weight:800}
+  .switch-row p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+  .switch{width:56px;height:33px;border-radius:99px;background:#2c2c34;border:1px solid var(--line);
+    cursor:pointer;position:relative;flex:none;transition:background .25s ease}
   .switch::after{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;
-    border-radius:50%;background:#fff;transition:left .2s}
-  .switch.on{background:var(--gold)}
-  .switch.on::after{left:26px}
-  textarea{width:100%;min-height:132px;resize:vertical;background:var(--panel);color:var(--text);
-    border:1px solid var(--line);border-radius:16px;padding:14px;font:inherit;font-size:15px;line-height:1.55}
-  textarea:focus{outline:2px solid var(--gold);border-color:transparent}
-  label.lbl{display:block;font-weight:800;margin:16px 0 8px;font-size:15px}
+    border-radius:50%;background:#d8d4cc;transition:left .25s cubic-bezier(.22,1,.36,1),background .25s}
+  .switch.on{background:var(--gold-grad);border-color:transparent;
+    box-shadow:0 6px 18px rgba(232,193,90,.35)}
+  .switch.on::after{left:26px;background:#1c1402}
+  textarea{width:100%;min-height:140px;resize:vertical;color:var(--text);
+    background:linear-gradient(170deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:20px;padding:17px;
+    font:inherit;font-size:15.5px;line-height:1.6;box-shadow:inset 0 2px 10px rgba(0,0,0,.35)}
+  textarea::placeholder{color:#6f6a61}
+  textarea:focus{outline:none;border-color:rgba(232,193,90,.7);
+    box-shadow:0 0 0 3px rgba(232,193,90,.18)}
+  label.lbl{display:block;font-weight:820;margin:4px 0 10px;font-size:15.5px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;
-    border-radius:14px;padding:13px 18px;font:inherit;font-weight:900;font-size:15px;text-decoration:none}
-  .btn.gold{background:linear-gradient(135deg,var(--gold),#ff9d2e);color:#1a1200}
-  .btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+    border-radius:16px;padding:14px 18px;font:inherit;font-weight:850;font-size:15px;
+    text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn.gold{background:var(--gold-grad);color:#1c1402;
+    box-shadow:0 12px 30px rgba(232,193,90,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+  .btn.ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--line)}
   .btn:disabled{opacity:.45;cursor:not-allowed}
-  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-  .btn-row .btn{flex:1;min-width:150px}
-  .notice{margin-top:12px;padding:12px 14px;border-radius:14px;font-size:14px;line-height:1.5;
-    background:rgba(242,201,76,.1);border:1px solid rgba(242,201,76,.35);color:#ffe9ad;display:none}
-  .notice.show{display:block}
-  .notice.err{background:rgba(255,92,92,.1);border-color:rgba(255,92,92,.4);color:#ffc4c4}
-  .checklist{margin-top:18px;display:grid;gap:10px}
-  .check{display:flex;gap:12px;align-items:center;background:var(--panel);
-    border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--muted)}
-  .check .dot{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--line);
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn-row .btn{flex:1;min-width:150px;padding:16px}
+  .notice{margin-top:14px;padding:14px 16px;border-radius:16px;font-size:14px;line-height:1.55;
+    background:rgba(232,193,90,.1);border:1px solid rgba(232,193,90,.4);color:#f3e3b3;display:none}
+  .notice.show{display:block;animation:rise .35s ease}
+  .notice.err{background:rgba(255,107,107,.1);border-color:rgba(255,107,107,.45);color:#ffc9c9}
+  .checklist{margin-top:22px;display:grid;gap:12px}
+  .check{display:flex;gap:14px;align-items:center;
+    background:linear-gradient(170deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:20px;padding:17px;color:var(--muted);
+    transition:border-color .3s ease,color .3s ease}
+  .check .dot{width:30px;height:30px;flex:none;border-radius:50%;border:2px solid rgba(255,255,255,.16);
     display:grid;place-items:center;font-size:14px;font-weight:900}
-  .check.doing{color:var(--text);border-color:var(--gold)}
+  .check.doing{color:var(--text);border-color:rgba(232,193,90,.65);
+    box-shadow:0 0 0 1px rgba(232,193,90,.35),0 12px 28px rgba(0,0,0,.4)}
   .check.doing .dot{border-color:var(--gold);border-top-color:transparent;animation:spin .8s linear infinite}
   .check.done{color:var(--text)}
-  .check.done .dot{background:var(--ok);border-color:var(--ok);color:#062b16;animation:none}
+  .check.done .dot{background:var(--gold-grad);border-color:transparent;color:#1c1402;animation:none}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .check h3{margin:0;font-size:15px}
-  .check p{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.4}
-  .result-actions{display:grid;gap:10px;margin-top:16px}
-  .result-actions .btn{width:100%;padding:16px;font-size:16px}
-  .meta{margin-top:14px;background:var(--panel);border:1px solid var(--line);
-    border-radius:16px;padding:14px;font-size:14px;line-height:1.6;color:var(--muted)}
-  .meta b{color:var(--text)}
-  footer{max-width:560px;margin:26px auto 0;padding:16px;color:var(--muted);
-    font-size:12.5px;line-height:1.7;border-top:1px solid var(--line)}
-  footer a{color:var(--gold2)}
+  .check h3{margin:0;font-size:15.5px;font-weight:800}
+  .check p{margin:3px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+  .result-actions{display:grid;gap:12px;margin-top:22px}
+  .result-actions .btn{width:100%;padding:18px;font-size:16.5px;border-radius:18px}
+  .meta{margin-top:18px;background:linear-gradient(170deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:20px;padding:17px;
+    font-size:14px;line-height:1.7;color:var(--muted)}
+  .meta b{color:var(--gold2)}
+  footer{max-width:560px;margin:34px auto 0;padding:20px 18px;color:#7d786e;
+    font-size:12.5px;line-height:1.75;border-top:1px solid rgba(232,193,90,.14)}
+  footer a{color:var(--gold2);text-decoration:none;font-weight:700}
   .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;
-    background:rgba(11,11,16,.94);backdrop-filter:blur(12px);
-    border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
-  .bottom-nav .inner{max-width:560px;margin:0 auto;display:flex;gap:10px}
-  #btnBack{flex:0 0 104px;padding:17px 10px;font-size:16px}
-  #btnNext{flex:1;padding:17px 10px;font-size:18px;border-radius:16px}
+    padding:14px 16px calc(14px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,transparent,rgba(5,5,5,.88) 38%)}
+  .bottom-nav .inner{max-width:560px;margin:0 auto;display:flex;gap:10px;padding:10px;
+    background:rgba(18,18,22,.82);border:1px solid rgba(232,193,90,.2);border-radius:26px;
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    box-shadow:0 24px 54px rgba(0,0,0,.65)}
+  #btnBack{flex:0 0 112px;padding:18px 10px;font-size:16px;border-radius:18px}
+  #btnNext{flex:1;padding:18px 10px;font-size:18.5px;border-radius:18px;letter-spacing:.01em;
+    box-shadow:0 14px 34px rgba(232,193,90,.42),inset 0 1px 0 rgba(255,255,255,.6)}
   #btnBack.hidden{display:none}
-  @media (max-width:380px){.grid{grid-template-columns:1fr 1fr;gap:10px}h1{font-size:23px}}
+  @media (max-width:400px){h1{font-size:29px}.pill span{display:none}.pill{padding:8px 2px}
+    .card .demo{height:128px}}
 </style>
 </head>
 <body>
@@ -134,10 +207,17 @@
 <header>
   <div class="brand">
     <div class="mark">▶</div>
-    <div>Web Edit Talking Head<small>Edit otomatis gratis di HP</small></div>
+    <div class="name">TALKING<em>HEAD</em> Studio<small>Edit video otomatis · gratis di HP</small></div>
     <div class="free">GRATIS</div>
   </div>
   <div class="progress">
+    <div class="pills" id="pills">
+      <div class="pill on" data-pill="1"><b>1</b><span>Upload</span></div>
+      <div class="pill" data-pill="2"><b>2</b><span>Style</span></div>
+      <div class="pill" data-pill="3"><b>3</b><span>Motion</span></div>
+      <div class="pill" data-pill="4"><b>4</b><span>Proses</span></div>
+      <div class="pill" data-pill="5"><b>5</b><span>Hasil</span></div>
+    </div>
     <div class="steps-label"><span id="stepLabel"><b>Langkah 1 dari 5</b> · Upload</span><span id="stepPct">20%</span></div>
     <div class="bar"><i id="progressBar"></i></div>
   </div>
@@ -146,10 +226,11 @@
 <main>
   <!-- LANGKAH 1: UPLOAD -->
   <section class="step active" data-step="1">
+    <p class="kicker">Langkah 01 — Upload</p>
     <h1>Upload video <span class="hl">mentahan</span> lu</h1>
     <p class="sub">Video talking head biasa aja, ngomong ke kamera. Sisanya — caption, b-roll, hook — dikerjakan otomatis ngikutin narasi lu.</p>
     <div class="upload" id="uploadBox" role="button" aria-label="Upload video">
-      <div class="icon">⬆</div>
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></div>
       <h2>Tap buat upload video</h2>
       <p>MP4, MOV, WebM, atau MKV.<br>Video tetap di HP lu, nggak di-upload ke server mana pun.</p>
       <div class="file-name" id="fileName"></div>
@@ -164,23 +245,24 @@
 
   <!-- LANGKAH 2: STYLE -->
   <section class="step" data-step="2">
+    <p class="kicker">Langkah 02 — Style</p>
     <h1>Pilih <span class="hl">editing style</span></h1>
     <p class="sub">Style nentuin rasa caption, hook, dan b-roll di hasil akhir.</p>
     <div class="grid" id="styleGrid">
       <div class="card selected" data-style="kinetic">
-        <div class="demo kinetic">KINETIC!</div>
+        <div class="demo kinetic"><div class="cap">HARGA <b>MELEDAK!</b></div></div>
         <h3>Kinetic</h3><p>Caption besar meledak, energi tinggi, cocok buat jualan &amp; hook keras.</p>
       </div>
       <div class="card" data-style="editorial">
-        <div class="demo editorial">Editorial</div>
+        <div class="demo editorial"><div class="cap">Cerita yang rapi,<br>rasa majalah.</div></div>
         <h3>Editorial</h3><p>Bersih kayak majalah, elegan, cocok buat edukasi &amp; cerita.</p>
       </div>
       <div class="card" data-style="karaoke">
-        <div class="demo karaoke">Kata <b>emas</b> jalan</div>
+        <div class="demo karaoke"><div class="cap">Kata <b>emas</b> jalan</div></div>
         <h3>Karaoke Emas</h3><p>Kata aktif menyala emas ngikutin suara, gampang diikuti.</p>
       </div>
       <div class="card" data-style="minimal">
-        <div class="demo minimal">Minimal &amp; rapi</div>
+        <div class="demo minimal"><div class="cap">Minimal &amp; rapi</div></div>
         <h3>Minimal</h3><p>Caption kecil rapi, fokus ke muka dan isi omongan.</p>
       </div>
     </div>
@@ -188,23 +270,24 @@
 
   <!-- LANGKAH 3: MOTION TEXT -->
   <section class="step" data-step="3">
+    <p class="kicker">Langkah 03 — Motion Text</p>
     <h1>Pilih <span class="hl">motion text</span></h1>
     <p class="sub">Gerakan caption kata-per-kata, plus fitur otomatisnya.</p>
     <div class="grid" id="motionGrid">
       <div class="card selected" data-motion="pop">
-        <div class="demo pop">Kata <b>MELEDAK</b></div>
+        <div class="demo pop"><div class="cap">Kata <b>MELEDAK</b></div></div>
         <h3>Kata Meledak</h3><p>Kata aktif membesar dan menyala, paling nendang.</p>
       </div>
       <div class="card" data-motion="walk">
-        <div class="demo walk">Karaoke <b>jalan</b> terus</div>
+        <div class="demo walk"><div class="cap">Karaoke <b>jalan</b> terus</div></div>
         <h3>Karaoke Jalan</h3><p>Sorotan emas jalan kata demi kata ngikutin suara.</p>
       </div>
       <div class="card" data-motion="line">
-        <div class="demo line">Baris penuh tampil<br>sekali jalan</div>
+        <div class="demo line"><div class="cap">Baris penuh tampil<br>sekali jalan</div></div>
         <h3>Baris Penuh</h3><p>Satu baris utuh tampil tenang, tanpa lompat-lompat.</p>
       </div>
       <div class="card" data-motion="pop2">
-        <div class="demo pop">Hook <b>3 DETIK</b></div>
+        <div class="demo pop"><div class="cap">Hook <b>3 DETIK</b></div></div>
         <h3>Hook Keras</h3><p>Kata meledak plus hook pembuka ekstra besar.</p>
       </div>
     </div>
@@ -226,6 +309,7 @@
 
   <!-- LANGKAH 4: PROSES -->
   <section class="step" data-step="4">
+    <p class="kicker">Langkah 04 — Proses AI</p>
     <h1>AI <span class="hl">ngerjain</span> sendiri</h1>
     <p class="sub">Dengerin narasi, bikin caption kata-per-kata, nyusun b-roll per kalimat, pasang hook dan angka besar.</p>
 
@@ -253,6 +337,7 @@
 
   <!-- LANGKAH 5: HASIL -->
   <section class="step" data-step="5">
+    <p class="kicker">Langkah 05 — Hasil</p>
     <h1>Hasilnya <span class="hl">siap</span></h1>
     <p class="sub">Preview vertikal 9:16. Render lalu download, tanpa watermark.</p>
     <div class="phone"><canvas id="resultCanvas" width="540" height="960"></canvas></div>
@@ -313,6 +398,12 @@ function showStep(n) {
   $("#stepLabel").innerHTML = "<b>Langkah " + state.step + " dari 5</b> · " + STEP_NAMES[state.step - 1];
   $("#stepPct").textContent = (state.step * 20) + "%";
   $("#progressBar").style.width = (state.step * 20) + "%";
+  $$("#pills .pill").forEach((p) => {
+    const n = +p.dataset.pill;
+    p.classList.toggle("on", n === state.step);
+    p.classList.toggle("done", n < state.step);
+    p.querySelector("b").textContent = n < state.step ? "✓" : n;
+  });
   $("#btnBack").classList.toggle("hidden", state.step === 1);
   $("#btnNext").textContent = state.step === 5 ? "↺ Edit video lain" : "Next →";
   window.scrollTo({ top: 0, behavior: "smooth" });
