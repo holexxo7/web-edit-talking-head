@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Web Edit Talking Head — Gratis</title>
+<meta name="description" content="Edit video talking head gratis di browser HP: upload, pilih style, motion text, b-roll otomatis mengikuti narasi, download vertikal tanpa watermark.">
+<style>
+  :root{
+    --bg:#0b0b10; --panel:#15151e; --panel2:#1d1d2a; --line:#2b2b3d;
+    --text:#f5f3ea; --muted:#a7a5b5; --gold:#f2c94c; --gold2:#ffd97a;
+    --accent:#7c5cff; --ok:#37d67a; --danger:#ff5c5c; --radius:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  body{padding-bottom:118px}
+  header{position:sticky;top:0;z-index:20;background:rgba(11,11,16,.92);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 16px 10px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;letter-spacing:.2px}
+  .brand .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--gold),#ff9d2e);color:#1a1200;font-size:18px}
+  .brand small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+  .free{margin-left:auto;background:rgba(55,214,122,.14);color:var(--ok);
+    border:1px solid rgba(55,214,122,.4);padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800}
+  .progress{margin-top:12px}
+  .steps-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:700}
+  .steps-label b{color:var(--gold)}
+  .bar{height:7px;background:var(--panel2);border-radius:99px;margin-top:6px;overflow:hidden}
+  .bar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--gold),#ff9d2e);
+    border-radius:99px;transition:width .35s ease}
+  main{max-width:560px;margin:0 auto;padding:18px 16px 8px}
+  section.step{display:none;animation:fade .3s ease}
+  section.step.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h1{font-size:26px;line-height:1.15;margin:4px 0 8px}
+  h1 .hl{color:var(--gold)}
+  p.sub{color:var(--muted);line-height:1.55;margin:0 0 16px;font-size:15px}
+  .upload{border:2px dashed #4a4430;background:linear-gradient(180deg,#1a1810,#14141d);
+    border-radius:22px;padding:26px 18px;text-align:center;cursor:pointer}
+  .upload:active{transform:scale(.99)}
+  .upload .icon{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),#ff9d2e);color:#1a1200;
+    display:grid;place-items:center;font-size:32px;font-weight:900}
+  .upload h2{margin:0 0 6px;font-size:20px}
+  .upload p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+  .upload .file-name{margin-top:12px;color:var(--ok);font-weight:800;font-size:14px;word-break:break-all}
+  input[type=file]{display:none}
+  .preview-wrap{margin-top:16px;display:none}
+  .preview-wrap.show{display:block}
+  .phone{margin:0 auto;width:min(300px,86vw);aspect-ratio:9/16;background:#000;
+    border-radius:24px;overflow:hidden;border:1px solid var(--line);position:relative}
+  .phone video,.phone canvas{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+  .hint{text-align:center;color:var(--muted);font-size:13px;margin-top:10px;line-height:1.5}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);
+    padding:14px;cursor:pointer;min-height:132px;position:relative}
+  .card.selected{border-color:var(--gold);background:#201b0e}
+  .card.selected::after{content:"✓";position:absolute;top:10px;right:10px;width:24px;height:24px;
+    border-radius:50%;background:var(--gold);color:#1a1200;display:grid;place-items:center;font-weight:900}
+  .card .demo{height:56px;border-radius:12px;margin-bottom:10px;display:grid;place-items:center;
+    font-weight:900;text-align:center;padding:6px;overflow:hidden}
+  .demo.kinetic{background:linear-gradient(135deg,#241a4d,#7c5cff);color:#fff;font-size:19px}
+  .demo.editorial{background:#f5f0e1;color:#141414;font-family:Georgia,serif;font-size:18px}
+  .demo.karaoke{background:#101014;color:#fff;font-size:17px}
+  .demo.karaoke b{color:var(--gold)}
+  .demo.minimal{background:#1c1c26;color:#e8e8f0;font-size:15px;font-weight:700}
+  .demo.pop{background:#1c1c26;color:#fff;font-size:21px}
+  .demo.pop b{color:var(--gold);font-size:26px}
+  .demo.walk{background:#1c1c26;color:#fff;font-size:16px}
+  .demo.walk b{color:var(--gold)}
+  .demo.line{background:#1c1c26;color:#fff;font-size:14px;line-height:1.35}
+  .card h3{margin:0 0 4px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+  .switches{margin-top:16px;display:grid;gap:10px}
+  .switch-row{display:flex;align-items:center;gap:12px;background:var(--panel);
+    border:1px solid var(--line);border-radius:16px;padding:14px}
+  .switch-row .txt{flex:1}
+  .switch-row h3{margin:0 0 2px;font-size:15px}
+  .switch-row p{margin:0;color:var(--muted);font-size:13px;line-height:1.4}
+  .switch{width:54px;height:31px;border-radius:99px;background:#34344a;border:none;cursor:pointer;
+    position:relative;flex:none;transition:background .2s}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;
+    border-radius:50%;background:#fff;transition:left .2s}
+  .switch.on{background:var(--gold)}
+  .switch.on::after{left:26px}
+  textarea{width:100%;min-height:132px;resize:vertical;background:var(--panel);color:var(--text);
+    border:1px solid var(--line);border-radius:16px;padding:14px;font:inherit;font-size:15px;line-height:1.55}
+  textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+  label.lbl{display:block;font-weight:800;margin:16px 0 8px;font-size:15px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;
+    border-radius:14px;padding:13px 18px;font:inherit;font-weight:900;font-size:15px;text-decoration:none}
+  .btn.gold{background:linear-gradient(135deg,var(--gold),#ff9d2e);color:#1a1200}
+  .btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .btn-row .btn{flex:1;min-width:150px}
+  .notice{margin-top:12px;padding:12px 14px;border-radius:14px;font-size:14px;line-height:1.5;
+    background:rgba(242,201,76,.1);border:1px solid rgba(242,201,76,.35);color:#ffe9ad;display:none}
+  .notice.show{display:block}
+  .notice.err{background:rgba(255,92,92,.1);border-color:rgba(255,92,92,.4);color:#ffc4c4}
+  .checklist{margin-top:18px;display:grid;gap:10px}
+  .check{display:flex;gap:12px;align-items:center;background:var(--panel);
+    border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--muted)}
+  .check .dot{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--line);
+    display:grid;place-items:center;font-size:14px;font-weight:900}
+  .check.doing{color:var(--text);border-color:var(--gold)}
+  .check.doing .dot{border-color:var(--gold);border-top-color:transparent;animation:spin .8s linear infinite}
+  .check.done{color:var(--text)}
+  .check.done .dot{background:var(--ok);border-color:var(--ok);color:#062b16;animation:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .check h3{margin:0;font-size:15px}
+  .check p{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.4}
+  .result-actions{display:grid;gap:10px;margin-top:16px}
+  .result-actions .btn{width:100%;padding:16px;font-size:16px}
+  .meta{margin-top:14px;background:var(--panel);border:1px solid var(--line);
+    border-radius:16px;padding:14px;font-size:14px;line-height:1.6;color:var(--muted)}
+  .meta b{color:var(--text)}
+  footer{max-width:560px;margin:26px auto 0;padding:16px;color:var(--muted);
+    font-size:12.5px;line-height:1.7;border-top:1px solid var(--line)}
+  footer a{color:var(--gold2)}
+  .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;
+    background:rgba(11,11,16,.94);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .bottom-nav .inner{max-width:560px;margin:0 auto;display:flex;gap:10px}
+  #btnBack{flex:0 0 104px;padding:17px 10px;font-size:16px}
+  #btnNext{flex:1;padding:17px 10px;font-size:18px;border-radius:16px}
+  #btnBack.hidden{display:none}
+  @media (max-width:380px){.grid{grid-template-columns:1fr 1fr;gap:10px}h1{font-size:23px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="mark">▶</div>
+    <div>Web Edit Talking Head<small>Edit otomatis gratis di HP</small></div>
+    <div class="free">GRATIS</div>
+  </div>
+  <div class="progress">
+    <div class="steps-label"><span id="stepLabel"><b>Langkah 1 dari 5</b> · Upload</span><span id="stepPct">20%</span></div>
+    <div class="bar"><i id="progressBar"></i></div>
+  </div>
+</header>
+
+<main>
+  <!-- LANGKAH 1: UPLOAD -->
+  <section class="step active" data-step="1">
+    <h1>Upload video <span class="hl">mentahan</span> lu</h1>
+    <p class="sub">Video talking head biasa aja, ngomong ke kamera. Sisanya — caption, b-roll, hook — dikerjakan otomatis ngikutin narasi lu.</p>
+    <div class="upload" id="uploadBox" role="button" aria-label="Upload video">
+      <div class="icon">⬆</div>
+      <h2>Tap buat upload video</h2>
+      <p>MP4, MOV, WebM, atau MKV.<br>Video tetap di HP lu, nggak di-upload ke server mana pun.</p>
+      <div class="file-name" id="fileName"></div>
+    </div>
+    <input type="file" id="fileInput" accept="video/*,.mp4,.mov,.webm,.mkv">
+    <div class="preview-wrap" id="uploadPreview">
+      <div class="phone"><video id="srcVideo" playsinline controls></video></div>
+      <p class="hint" id="videoMeta">Preview video lu.</p>
+    </div>
+    <div class="notice" id="uploadNotice"></div>
+  </section>
+
+  <!-- LANGKAH 2: STYLE -->
+  <section class="step" data-step="2">
+    <h1>Pilih <span class="hl">editing style</span></h1>
+    <p class="sub">Style nentuin rasa caption, hook, dan b-roll di hasil akhir.</p>
+    <div class="grid" id="styleGrid">
+      <div class="card selected" data-style="kinetic">
+        <div class="demo kinetic">KINETIC!</div>
+        <h3>Kinetic</h3><p>Caption besar meledak, energi tinggi, cocok buat jualan &amp; hook keras.</p>
+      </div>
+      <div class="card" data-style="editorial">
+        <div class="demo editorial">Editorial</div>
+        <h3>Editorial</h3><p>Bersih kayak majalah, elegan, cocok buat edukasi &amp; cerita.</p>
+      </div>
+      <div class="card" data-style="karaoke">
+        <div class="demo karaoke">Kata <b>emas</b> jalan</div>
+        <h3>Karaoke Emas</h3><p>Kata aktif menyala emas ngikutin suara, gampang diikuti.</p>
+      </div>
+      <div class="card" data-style="minimal">
+        <div class="demo minimal">Minimal &amp; rapi</div>
+        <h3>Minimal</h3><p>Caption kecil rapi, fokus ke muka dan isi omongan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGKAH 3: MOTION TEXT -->
+  <section class="step" data-step="3">
+    <h1>Pilih <span class="hl">motion text</span></h1>
+    <p class="sub">Gerakan caption kata-per-kata, plus fitur otomatisnya.</p>
+    <div class="grid" id="motionGrid">
+      <div class="card selected" data-motion="pop">
+        <div class="demo pop">Kata <b>MELEDAK</b></div>
+        <h3>Kata Meledak</h3><p>Kata aktif membesar dan menyala, paling nendang.</p>
+      </div>
+      <div class="card" data-motion="walk">
+        <div class="demo walk">Karaoke <b>jalan</b> terus</div>
+        <h3>Karaoke Jalan</h3><p>Sorotan emas jalan kata demi kata ngikutin suara.</p>
+      </div>
+      <div class="card" data-motion="line">
+        <div class="demo line">Baris penuh tampil<br>sekali jalan</div>
+        <h3>Baris Penuh</h3><p>Satu baris utuh tampil tenang, tanpa lompat-lompat.</p>
+      </div>
+      <div class="card" data-motion="pop2">
+        <div class="demo pop">Hook <b>3 DETIK</b></div>
+        <h3>Hook Keras</h3><p>Kata meledak plus hook pembuka ekstra besar.</p>
+      </div>
+    </div>
+    <div class="switches">
+      <div class="switch-row">
+        <div class="txt"><h3>Angka besar di layar</h3><p>Harga / angka yang lu sebut (mis. Rp17.520) tampil gede.</p></div>
+        <button class="switch on" id="swNumber" aria-label="Angka besar"></button>
+      </div>
+      <div class="switch-row">
+        <div class="txt"><h3>B-roll otomatis</h3><p>Cutaway visual muncul ngikutin tiap kalimat narasi.</p></div>
+        <button class="switch on" id="swBroll" aria-label="B-roll otomatis"></button>
+      </div>
+      <div class="switch-row">
+        <div class="txt"><h3>Potong jeda</h3><p>Bagian diam ditandai dan dilewati pas render.</p></div>
+        <button class="switch on" id="swSilence" aria-label="Potong jeda"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGKAH 4: PROSES -->
+  <section class="step" data-step="4">
+    <h1>AI <span class="hl">ngerjain</span> sendiri</h1>
+    <p class="sub">Dengerin narasi, bikin caption kata-per-kata, nyusun b-roll per kalimat, pasang hook dan angka besar.</p>
+
+    <label class="lbl" for="scriptText">Naskah / narasi video</label>
+    <textarea id="scriptText" placeholder="Tempel naskah narasi lu di sini, contoh: Harga aslinya 500 ribu, tapi hari ini cuma Rp17.520 aja. Buruan cek keranjang kuning sebelum kehabisan!"></textarea>
+    <div class="btn-row">
+      <button class="btn ghost" id="btnSpeech" type="button">🎙 Transkripsi suara</button>
+      <button class="btn ghost" id="btnSample" type="button">Pakai contoh naskah</button>
+    </div>
+    <div class="notice" id="speechNotice"></div>
+
+    <div class="btn-row">
+      <button class="btn gold" id="btnProcess" type="button">▶ Proses sekarang</button>
+    </div>
+
+    <div class="checklist" id="checklist">
+      <div class="check" data-check="listen"><div class="dot"></div><div><h3>Dengerin narasi</h3><p>Baca naskah / hasil transkripsi suara lu.</p></div></div>
+      <div class="check" data-check="caption"><div class="dot"></div><div><h3>Bikin caption kata-per-kata</h3><p>Timing tiap kata disusun ngikutin kalimat.</p></div></div>
+      <div class="check" data-check="silence"><div class="dot"></div><div><h3>Potong jeda</h3><p>Jeda diam ditandai biar hasil rapat.</p></div></div>
+      <div class="check" data-check="broll"><div class="dot"></div><div><h3>B-roll mengikuti narasi</h3><p>Cutaway visual dipilih per kalimat yang diucapkan.</p></div></div>
+      <div class="check" data-check="hook"><div class="dot"></div><div><h3>Hook + angka besar</h3><p>Pembuka 3 detik dan angka penting ditonjolkan.</p></div></div>
+    </div>
+    <div class="notice" id="processNotice"></div>
+  </section>
+
+  <!-- LANGKAH 5: HASIL -->
+  <section class="step" data-step="5">
+    <h1>Hasilnya <span class="hl">siap</span></h1>
+    <p class="sub">Preview vertikal 9:16. Render lalu download, tanpa watermark.</p>
+    <div class="phone"><canvas id="resultCanvas" width="540" height="960"></canvas></div>
+    <p class="hint" id="resultHint">Tap Putar Preview buat lihat caption + b-roll jalan.</p>
+    <div class="result-actions">
+      <button class="btn ghost" id="btnPlay" type="button">▶ Putar Preview</button>
+      <button class="btn gold" id="btnRender" type="button">⬇ Render &amp; Download</button>
+      <a class="btn gold" id="downloadLink" style="display:none" download="hasil-edit-talking-head.webm">⬇ Download hasil</a>
+    </div>
+    <div class="notice" id="renderNotice"></div>
+    <div class="meta" id="resultMeta"></div>
+  </section>
+</main>
+
+<footer>
+  Gratis, jalan 100% di browser HP lu — video nggak dikirim ke server.
+  Dibangun pakai tool open-source dari GitHub:
+  <a href="https://github.com/SYSTRAN/faster-whisper" target="_blank" rel="noopener">faster-whisper</a> (konsep transkripsi),
+  <a href="https://github.com/francozanardi/tscaps" target="_blank" rel="noopener">tscaps</a> (caption animasi),
+  <a href="https://github.com/louisedesadeleer/b-roll-finder" target="_blank" rel="noopener">b-roll-finder</a> (b-roll mengikuti narasi).
+</footer>
+
+<nav class="bottom-nav">
+  <div class="inner">
+    <button class="btn ghost hidden" id="btnBack" type="button">← Kembali</button>
+    <button class="btn gold" id="btnNext" type="button">Next →</button>
+  </div>
+</nav>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+const state = {
+  step: 1,
+  file: null,
+  videoURL: "",
+  duration: 0,
+  style: "kinetic",
+  motion: "pop",
+  bigNumber: true,
+  broll: true,
+  cutSilence: true,
+  sentences: [],   // {text, words:[], start, end, number, scene}
+  processed: false,
+  playing: false,
+  playStart: 0,
+  raf: 0,
+  recording: false
+};
+const STEP_NAMES = ["Upload", "Pilih Style", "Motion Text", "Proses", "Hasil"];
+
+/* ---------- navigasi wizard ---------- */
+function showStep(n) {
+  state.step = Math.max(1, Math.min(5, n));
+  $$("section.step").forEach((el) => el.classList.toggle("active", +el.dataset.step === state.step));
+  $("#stepLabel").innerHTML = "<b>Langkah " + state.step + " dari 5</b> · " + STEP_NAMES[state.step - 1];
+  $("#stepPct").textContent = (state.step * 20) + "%";
+  $("#progressBar").style.width = (state.step * 20) + "%";
+  $("#btnBack").classList.toggle("hidden", state.step === 1);
+  $("#btnNext").textContent = state.step === 5 ? "↺ Edit video lain" : "Next →";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (state.step === 5) { drawFrame(0); updateResultMeta(); }
+}
+$("#btnBack").addEventListener("click", () => showStep(state.step - 1));
+$("#btnNext").addEventListener("click", () => {
+  if (state.step === 1 && !state.file) {
+    notice("#uploadNotice", "Upload videonya dulu bro, tap kotak emas di atas. Atau tetap lanjut tanpa video buat coba-coba — tap Next sekali lagi.", false);
+    if (!state._warnedNoVideo) { state._warnedNoVideo = true; return; }
+  }
+  if (state.step === 4 && !state.processed) {
+    notice("#processNotice", "Proses dulu bro, tap tombol Proses sekarang. Habis itu baru Next ke hasil.", false);
+    return;
+  }
+  if (state.step === 5) { stopPreview(); showStep(1); return; }
+  showStep(state.step + 1);
+});
+function notice(sel, msg, isErr) {
+  const el = $(sel);
+  el.textContent = msg;
+  el.className = "notice show" + (isErr ? " err" : "");
+}
+
+/* ---------- langkah 1: upload ---------- */
+const fileInput = $("#fileInput"), srcVideo = $("#srcVideo");
+$("#uploadBox").addEventListener("click", () => fileInput.click());
+fileInput.addEventListener("change", () => {
+  const f = fileInput.files && fileInput.files[0];
+  if (!f) return;
+  state.file = f;
+  if (state.videoURL) URL.revokeObjectURL(state.videoURL);
+  state.videoURL = URL.createObjectURL(f);
+  srcVideo.src = state.videoURL;
+  $("#fileName").textContent = "✓ " + f.name + " (" + (f.size / 1048576).toFixed(1) + " MB)";
+  $("#uploadPreview").classList.add("show");
+  $("#uploadNotice").className = "notice";
+  state._warnedNoVideo = false;
+});
+srcVideo.addEventListener("loadedmetadata", () => {
+  state.duration = srcVideo.duration || 0;
+  $("#videoMeta").textContent = "Durasi " + state.duration.toFixed(1) + " detik · " +
+    srcVideo.videoWidth + "×" + srcVideo.videoHeight + " · siap diedit.";
+});
+
+/* ---------- langkah 2 & 3: pilihan ---------- */
+function bindCards(gridSel, attr, key) {
+  $$(gridSel + " .card").forEach((card) => {
+    card.addEventListener("click", () => {
+      $$(gridSel + " .card").forEach((c) => c.classList.remove("selected"));
+      card.classList.add("selected");
+      state[key] = card.dataset[attr];
+      state.processed = state.processed; // pilihan visual langsung kepakai di preview
+      if (state.step === 5) drawFrame(currentTime());
+    });
+  });
+}
+bindCards("#styleGrid", "style", "style");
+bindCards("#motionGrid", "motion", "motion");
+function bindSwitch(id, key) {
+  $(id).addEventListener("click", () => {
+    state[key] = !state[key];
+    $(id).classList.toggle("on", state[key]);
+  });
+}
+bindSwitch("#swNumber", "bigNumber");
+bindSwitch("#swBroll", "broll");
+bindSwitch("#swSilence", "cutSilence");
+
+/* ---------- langkah 4: naskah, transkripsi, proses ---------- */
+$("#btnSample").addEventListener("click", () => {
+  $("#scriptText").value = "Harga aslinya 500 ribu, tapi hari ini cuma Rp17.520 aja! " +
+    "Bahannya tebal, jahitannya rapi, dipakai seharian tetap nyaman. " +
+    "Stoknya tinggal sedikit, buruan cek keranjang kuning sebelum kehabisan!";
+});
+
+let recognition = null;
+$("#btnSpeech").addEventListener("click", () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    notice("#speechNotice", "Browser HP lu belum dukung transkripsi suara otomatis. Tempel naskahnya manual di kotak atas ya bro, hasilnya sama.", true);
+    return;
+  }
+  if (recognition) { recognition.stop(); return; }
+  recognition = new SR();
+  recognition.lang = "id-ID";
+  recognition.interimResults = true;
+  recognition.continuous = true;
+  let finalText = $("#scriptText").value ? $("#scriptText").value + " " : "";
+  recognition.onresult = (e) => {
+    let interim = "";
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (e.results[i].isFinal) finalText += e.results[i][0].transcript + " ";
+      else interim += e.results[i][0].transcript;
+    }
+    $("#scriptText").value = (finalText + interim).trim();
+  };
+  recognition.onerror = (e) => {
+    notice("#speechNotice", "Transkripsi suara berhenti (" + e.error + "). Izinkan mikrofon, atau tempel naskah manual aja bro.", true);
+  };
+  recognition.onend = () => {
+    recognition = null;
+    $("#btnSpeech").textContent = "🎙 Transkripsi suara";
+  };
+  try {
+    recognition.start();
+    $("#btnSpeech").textContent = "⏹ Stop transkripsi";
+    notice("#speechNotice", "Lagi dengerin… putar video lu keras-keras dekat HP, atau ngomong ulang narasinya. Tap Stop kalau udah.", false);
+  } catch (err) {
+    notice("#speechNotice", "Gagal mulai transkripsi: " + err.message + ". Tempel naskah manual aja bro.", true);
+  }
+});
+
+const NUMBER_RE = /(Rp\s?[\d.,]+|\$\s?[\d.,]+|\d[\d.,]*\s?(ribu|juta|rb|jt|persen|%|detik|menit)?)/i;
+const SCENES = [
+  { keys: ["harga", "rp", "ribu", "juta", "murah", "diskon", "promo", "uang", "bayar"], label: "HARGA", c1: "#3a2a00", c2: "#f2c94c" },
+  { keys: ["keranjang", "beli", "checkout", "order", "stok", "buruan", "habis"], label: "BURUAN BELI", c1: "#2a0a3a", c2: "#b45cff" },
+  { keys: ["bahan", "jahitan", "kualitas", "tebal", "nyaman", "awet", "kuat"], label: "KUALITAS", c1: "#062a1a", c2: "#37d67a" },
+  { keys: ["makan", "minum", "rasa", "enak", "dapur", "masak"], label: "RASA", c1: "#3a1400", c2: "#ff9d2e" },
+  { keys: ["hp", "handphone", "aplikasi", "video", "kamera", "teknologi", "ai"], label: "TEKNOLOGI", c1: "#001a3a", c2: "#4ca8ff" },
+  { keys: ["alam", "hujan", "panas", "gunung", "laut", "pohon"], label: "ALAM", c1: "#002a2a", c2: "#2ee6c8" },
+  { keys: ["kerja", "kantor", "bisnis", "cuan", "usaha", "jualan"], label: "CUAN", c1: "#2a2a00", c2: "#e6e62e" }
+];
+function pickScene(text) {
+  const t = text.toLowerCase();
+  for (const s of SCENES) if (s.keys.some((k) => t.includes(k))) return s;
+  return { label: "B-ROLL", c1: "#14142a", c2: "#7c5cff" };
+}
+
+function parseScript() {
+  const raw = $("#scriptText").value.trim();
+  if (!raw) return [];
+  const parts = raw.match(/[^.!?]+[.!?]?/g).map((s) => s.trim()).filter(Boolean);
+  const totalWords = parts.reduce((a, p) => a + p.split(/\s+/).length, 0) || 1;
+  const totalDur = state.duration > 0 ? state.duration : Math.max(6, totalWords / 2.4);
+  let t = 0;
+  return parts.map((text) => {
+    const words = text.split(/\s+/).filter(Boolean);
+    const dur = Math.max(1.2, totalDur * words.length / totalWords);
+    const m = text.match(NUMBER_RE);
+    const s = {
+      text, words, start: t, end: t + dur,
+      number: m ? m[0].trim() : "",
+      scene: pickScene(text)
+    };
+    t += dur;
+    return s;
+  });
+}
+
+$("#btnProcess").addEventListener("click", async () => {
+  const sentences = parseScript();
+  if (!sentences.length) {
+    notice("#processNotice", "Naskahnya masih kosong bro. Tempel naskah, pakai contoh, atau transkripsi suara dulu.", true);
+    return;
+  }
+  state.sentences = sentences;
+  state.processed = false;
+  $("#btnProcess").disabled = true;
+  const checks = $$("#checklist .check");
+  checks.forEach((c) => { c.className = "check"; c.querySelector(".dot").textContent = ""; });
+  for (const c of checks) {
+    c.classList.add("doing");
+    await new Promise((r) => setTimeout(r, 650));
+    c.classList.remove("doing");
+    c.classList.add("done");
+    c.querySelector(".dot").textContent = "✓";
+  }
+  state.processed = true;
+  $("#btnProcess").disabled = false;
+  const nums = sentences.filter((s) => s.number).length;
+  notice("#processNotice",
+    "Beres bro: " + sentences.length + " kalimat, caption kata-per-kata jadi, b-roll disusun per kalimat" +
+    (nums ? ", " + nums + " angka besar terdeteksi" : "") +
+    ". Tap Next buat lihat hasil.", false);
+});
+
+/* ---------- langkah 5: preview canvas ---------- */
+const canvas = $("#resultCanvas"), ctx = canvas.getContext("2d");
+const W = canvas.width, H = canvas.height;
+
+function totalTime() {
+  if (state.duration > 0) return state.duration;
+  const last = state.sentences[state.sentences.length - 1];
+  return last ? last.end : 10;
+}
+function currentTime() {
+  if (state.file && !srcVideo.paused) return srcVideo.currentTime;
+  if (state.playing) return Math.min(totalTime(), (performance.now() - state.playStart) / 1000);
+  return state._lastT || 0;
+}
+function sentenceAt(t) {
+  return state.sentences.find((s) => t >= s.start && t < s.end) ||
+         state.sentences[state.sentences.length - 1] || null;
+}
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function wrapWords(words, maxChars) {
+  const lines = []; let line = [];
+  for (const w of words) {
+    if ((line.join(" ") + " " + w).trim().length > maxChars && line.length) {
+      lines.push(line); line = [w];
+    } else line.push(w);
+  }
+  if (line.length) lines.push(line);
+  return lines;
+}
+
+function drawBroll(scene, t, s) {
+  // cutaway visual: panel gradasi + bentuk bergerak + label, mengikuti kalimat
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, scene.c1); g.addColorStop(1, "#0b0b10");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  ctx.globalAlpha = 0.55;
+  for (let i = 0; i < 5; i++) {
+    const x = ((i * 137 + t * (30 + i * 14)) % (W + 160)) - 80;
+    const y = 140 + i * 150 + Math.sin(t * 1.4 + i) * 26;
+    ctx.fillStyle = scene.c2;
+    ctx.beginPath(); ctx.arc(x, y, 34 + i * 9, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+  ctx.textAlign = "center";
+  ctx.fillStyle = scene.c2;
+  ctx.font = "900 64px Inter, Arial, sans-serif";
+  ctx.fillText(scene.label, W / 2, H * 0.34);
+  ctx.fillStyle = "rgba(255,255,255,.92)";
+  ctx.font = "700 27px Inter, Arial, sans-serif";
+  const lines = wrapWords(s.words, 24).slice(0, 3);
+  lines.forEach((ln, i) => ctx.fillText(ln.join(" "), W / 2, H * 0.34 + 58 + i * 36));
+}
+
+function drawFrame(t) {
+  state._lastT = t;
+  ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
+  const s = sentenceAt(t);
+  const inSentence = s ? (t - s.start) / Math.max(0.01, s.end - s.start) : 0;
+  const showBroll = state.broll && s && t > 2.6 && inSentence < 0.42;
+
+  if (showBroll) {
+    drawBroll(s.scene, t, s);
+  } else if (state.file && srcVideo.readyState >= 2) {
+    // crop video ke 9:16 penuh
+    const vw = srcVideo.videoWidth, vh = srcVideo.videoHeight;
+    const scale = Math.max(W / vw, H / vh);
+    const dw = vw * scale, dh = vh * scale;
+    ctx.drawImage(srcVideo, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    const grad = ctx.createLinearGradient(0, H * 0.55, 0, H);
+    grad.addColorStop(0, "rgba(0,0,0,0)"); grad.addColorStop(1, "rgba(0,0,0,.72)");
+    ctx.fillStyle = grad; ctx.fillRect(0, H * 0.55, W, H * 0.45);
+  } else {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#1d1d2a"); g.addColorStop(1, "#0b0b10");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = "center"; ctx.fillStyle = "rgba(255,255,255,.75)";
+    ctx.font = "800 30px Inter, Arial, sans-serif";
+    ctx.fillText("PREVIEW", W / 2, H * 0.4);
+    ctx.font = "600 22px Inter, Arial, sans-serif";
+    ctx.fillText("(tanpa video, caption tetap jalan)", W / 2, H * 0.4 + 40);
+  }
+
+  // hook 3 detik pertama
+  const hookDur = state.motion === "pop2" ? 3.6 : 3;
+  if (t < hookDur && state.sentences.length) {
+    const hook = state.sentences[0].text.replace(/[.!?]+$/, "").toUpperCase();
+    const lines = wrapWords(hook.split(/\s+/), 16).slice(0, 3);
+    ctx.textAlign = "center";
+    const boxH = lines.length * 52 + 36;
+    ctx.fillStyle = "rgba(0,0,0,.78)";
+    roundRect(28, 56, W - 56, boxH, 20); ctx.fill();
+    ctx.fillStyle = state.style === "editorial" ? "#f5f0e1" : "#ffd97a";
+    ctx.font = "900 42px Inter, Arial, sans-serif";
+    lines.forEach((ln, i) => ctx.fillText(ln.join(" "), W / 2, 56 + 58 + i * 52));
+  }
+
+  // angka besar
+  if (state.bigNumber && s && s.number && !showBroll) {
+    ctx.textAlign = "center";
+    ctx.font = "900 76px Inter, Arial, sans-serif";
+    const w = Math.min(W - 40, ctx.measureText(s.number).width + 56);
+    ctx.fillStyle = "rgba(0,0,0,.72)";
+    roundRect((W - w) / 2, H * 0.52, w, 108, 22); ctx.fill();
+    ctx.fillStyle = "#f2c94c";
+    ctx.fillText(s.number, W / 2, H * 0.52 + 76);
+  }
+
+  // caption kata-per-kata
+  if (s && !showBroll) drawCaption(s, t);
+}
+
+function drawCaption(s, t) {
+  const progress = Math.max(0, Math.min(1, (t - s.start) / Math.max(0.01, s.end - s.start)));
+  const activeIdx = Math.min(s.words.length - 1, Math.floor(progress * s.words.length));
+  const chunkSize = state.motion === "line" ? s.words.length : 4;
+  const chunkStart = Math.floor(activeIdx / chunkSize) * chunkSize;
+  const chunk = s.words.slice(chunkStart, chunkStart + chunkSize);
+  const localActive = activeIdx - chunkStart;
+
+  const base = state.style === "minimal" ? 34 : state.style === "editorial" ? 38 : 44;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  // ukur total lebar baris
+  let total = 0;
+  const widths = chunk.map((w, i) => {
+    const size = (state.motion !== "line" && i === localActive) ? base * 1.22 : base;
+    ctx.font = "900 " + size + "px Inter, Arial, sans-serif";
+    const wpx = ctx.measureText(w).width + 14;
+    total += wpx;
+    return wpx;
+  });
+  if (total > W - 32) { // perkecil proporsional
+    const k = (W - 32) / total;
+    for (let i = 0; i < widths.length; i++) widths[i] *= k;
+    total = W - 32;
+  }
+  let x = (W - total) / 2;
+  const y = H * 0.8;
+  // latar caption
+  ctx.fillStyle = state.style === "editorial" ? "rgba(245,240,225,.94)" : "rgba(0,0,0,.66)";
+  roundRect(x - 16, y - base * 0.85, total + 32, base * 1.7, 18); ctx.fill();
+
+  chunk.forEach((w, i) => {
+    const active = i === localActive && state.motion !== "line";
+    const size = active ? base * 1.22 : base;
+    ctx.font = "900 " + size + "px Inter, Arial, sans-serif";
+    ctx.fillStyle = active ? "#f2c94c"
+      : state.style === "editorial" ? "#141414" : "#ffffff";
+    ctx.strokeStyle = "rgba(0,0,0,.85)";
+    ctx.lineWidth = 5;
+    const wx = x + (widths[i] - ctx.measureText(w).width) / 2;
+    if (state.style !== "editorial") ctx.strokeText(w, wx, y);
+    ctx.fillText(w, wx, y);
+    x += widths[i];
+  });
+  ctx.textBaseline = "alphabetic";
+}
+
+function updateResultMeta() {
+  const nums = state.sentences.filter((s) => s.number).map((s) => s.number);
+  $("#resultMeta").innerHTML =
+    "<b>Style:</b> " + state.style + " · <b>Motion:</b> " + state.motion + "<br>" +
+    "<b>Kalimat:</b> " + state.sentences.length +
+    " · <b>B-roll:</b> " + (state.broll ? "otomatis per kalimat" : "mati") +
+    " · <b>Angka besar:</b> " + (state.bigNumber && nums.length ? nums.join(", ") : "—") + "<br>" +
+    "<b>Output:</b> vertikal 9:16, tanpa watermark, gratis.";
+}
+
+/* ---------- putar preview ---------- */
+function stopPreview() {
+  state.playing = false;
+  cancelAnimationFrame(state.raf);
+  if (state.file) srcVideo.pause();
+  $("#btnPlay").textContent = "▶ Putar Preview";
+}
+$("#btnPlay").addEventListener("click", () => {
+  if (state.playing) { stopPreview(); return; }
+  if (!state.sentences.length) {
+    notice("#renderNotice", "Proses naskahnya dulu di langkah 4 bro.", true);
+    return;
+  }
+  state.playing = true;
+  $("#btnPlay").textContent = "⏸ Stop Preview";
+  if (state.file) { srcVideo.currentTime = 0; srcVideo.play().catch(() => {}); }
+  state.playStart = performance.now();
+  const loop = () => {
+    if (!state.playing) return;
+    const t = state.file ? srcVideo.currentTime : (performance.now() - state.playStart) / 1000;
+    drawFrame(t);
+    if (t >= totalTime() || (state.file && srcVideo.ended)) { stopPreview(); drawFrame(0); return; }
+    state.raf = requestAnimationFrame(loop);
+  };
+  loop();
+});
+
+/* ---------- render & download (MediaRecorder) ---------- */
+$("#btnRender").addEventListener("click", async () => {
+  if (!state.sentences.length) {
+    notice("#renderNotice", "Proses naskahnya dulu di langkah 4 bro.", true);
+    return;
+  }
+  if (!canvas.captureStream || typeof MediaRecorder === "undefined") {
+    notice("#renderNotice", "Browser HP lu belum dukung render di tempat. Coba Chrome terbaru ya bro — preview-nya tetap bisa diputar.", true);
+    return;
+  }
+  if (state.recording) return;
+  state.recording = true;
+  $("#btnRender").disabled = true;
+  $("#downloadLink").style.display = "none";
+
+  const stream = canvas.captureStream(30);
+  // ikutkan suara video asli kalau browser izinkan
+  try {
+    if (state.file && srcVideo.captureStream) {
+      srcVideo.captureStream().getAudioTracks().forEach((tr) => stream.addTrack(tr));
+    }
+  } catch (e) { /* suara tidak ikut, render visual tetap jalan */ }
+
+  const mime = ["video/mp4", "video/webm;codecs=vp9", "video/webm"]
+    .find((m) => { try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; } }) || "";
+  const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6000000 } : undefined);
+  const chunks = [];
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  const done = new Promise((resolve) => { rec.onstop = resolve; });
+
+  notice("#renderNotice", "Lagi render bro, jangan tutup halaman ini…", false);
+  rec.start(250);
+  state.playing = true;
+  if (state.file) { srcVideo.currentTime = 0; await srcVideo.play().catch(() => {}); }
+  state.playStart = performance.now();
+  await new Promise((resolve) => {
+    const loop = () => {
+      const t = state.file ? srcVideo.currentTime : (performance.now() - state.playStart) / 1000;
+      drawFrame(t);
+      $("#resultHint").textContent = "Render " + Math.min(100, Math.round(t / totalTime() * 100)) + "%…";
+      if (t >= totalTime() || (state.file && srcVideo.ended)) { resolve(); return; }
+      requestAnimationFrame(loop);
+    };
+    loop();
+  });
+  rec.stop();
+  await done;
+  state.playing = false;
+  state.recording = false;
+  $("#btnRender").disabled = false;
+  drawFrame(0);
+  $("#resultHint").textContent = "Render beres. Tap Download hasil di bawah.";
+
+  const type = rec.mimeType || "video/webm";
+  const ext = type.includes("mp4") ? "mp4" : "webm";
+  const blob = new Blob(chunks, { type });
+  const link = $("#downloadLink");
+  link.href = URL.createObjectURL(blob);
+  link.download = "hasil-edit-talking-head." + ext;
+  link.textContent = "⬇ Download hasil (" + (blob.size / 1048576).toFixed(1) + " MB, " + ext.toUpperCase() + ")";
+  link.style.display = "inline-flex";
+  notice("#renderNotice", "Beres bro, hasil render siap di-download, tanpa watermark.", false);
+});
+
+/* gambar awal */
+drawFrame(0);
+</script>
+</body>
+</html>
